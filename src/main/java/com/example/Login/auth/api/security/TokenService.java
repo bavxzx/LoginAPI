@@ -19,13 +19,14 @@ public class TokenService {
     @Value("${api.security.token.secret}")
     private String secret;
 
+    private static final String ISSUER = "login-auth-api";
 
     //criação do token
     public String generateToken(User user) {
         try{
             Algorithm algorithm = Algorithm.HMAC256(secret);
 
-            String token = JWT.create().withIssuer("login-auth-api")
+            String token = JWT.create().withIssuer(ISSUER)
                     .withSubject(user.getEmail())
                     .withExpiresAt(this.generateExpirationDate())
                     .sign(algorithm);
@@ -43,15 +44,16 @@ public class TokenService {
     //Validação de token
 
     public String tokenValidation(String token){
+        if (token == null || token.isBlank()) return null;
         try{
             Algorithm algorithm = Algorithm.HMAC256(secret);
             return JWT.require(algorithm)
-                    .withIssuer("login-auth.api")
+                    .withIssuer(ISSUER)
                     .build()
                     .verify(token)
                     .getSubject();
         }catch(JWTVerificationException exception){
-            throw null;
+            return null;
         }
     }
 }

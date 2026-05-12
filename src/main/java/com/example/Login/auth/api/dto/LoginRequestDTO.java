@@ -1,4 +1,3 @@
 package com.example.Login.auth.api.dto;
 
-public class LoginRequestDTO {
-}
+public record LoginRequestDTO (String email, String password){}
