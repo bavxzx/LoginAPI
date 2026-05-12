@@ -37,7 +37,7 @@ public class TokenService {
 
     //Data de expiração do token (2 horas apos gerado)
     private Instant generateExpirationDate() {
-        return LocalDateTime.now().plusHours(2).toInstant(ZoneOffset.of(-3));
+        return LocalDateTime.now().plusHours(2).toInstant(ZoneOffset.UTC);
     }
 
     //Validação de token
